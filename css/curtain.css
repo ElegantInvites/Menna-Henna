@@ -1,0 +1,201 @@
+/* ─── Opening curtain overlay (does not affect invitation layout) ─── */
+.curtain-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  cursor: pointer;
+  background: radial-gradient(ellipse at 50% 40%, #2a0008 0%, #0a0003 100%);
+  touch-action: none;
+}
+
+.curtain-layer.is-open {
+  pointer-events: none;
+}
+
+.curtain-layer.is-done {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Golden particles on overlay */
+.curtain-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Duplicated hanging lamps */
+.curtain-lamps {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.curtain-lamp {
+  position: absolute;
+  top: max(10px, env(safe-area-inset-top, 10px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  will-change: transform;
+}
+
+.curtain-lamp--left { left: 8%; }
+.curtain-lamp--right { right: 8%; }
+
+.curtain-lamp-chain {
+  display: block;
+  width: 2px;
+  height: clamp(14px, 2.5vh, 24px);
+  background: linear-gradient(180deg, #d4af37 0%, rgba(212, 175, 55, 0.35) 100%);
+  border-radius: 1px;
+}
+
+.curtain-lamp-img {
+  display: block;
+  width: clamp(52px, 14vw, 96px);
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.45));
+}
+
+/* Curtain panels */
+.open-curtain {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  z-index: 10;
+  will-change: transform;
+}
+
+.open-curtain--left { left: 0; }
+.open-curtain--right { right: 0; }
+
+.curtain-pelmet {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: clamp(24px, 4.5vh, 44px);
+  z-index: 4;
+  background: linear-gradient(180deg, #3a000c 0%, #6b1520 55%, #5c1218 100%);
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.5),
+    inset 0 -1px 0 rgba(212, 175, 55, 0.3);
+}
+
+.curtain-body {
+  position: absolute;
+  top: clamp(22px, 4vh, 42px);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  overflow: hidden;
+  transform-origin: top center;
+  will-change: transform;
+}
+
+.curtain-fold {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  position: relative;
+  background: linear-gradient(90deg,
+    #4a1018 0%,
+    #6b1520 12%,
+    #8b1a28 28%,
+    #6b1520 42%,
+    #5c1218 58%,
+    #6b1520 72%,
+    #8b1a28 88%,
+    #4a1018 100%);
+  box-shadow:
+    inset -3px 0 9px rgba(0, 0, 0, 0.42),
+    inset 2px 0 6px rgba(255, 220, 200, 0.04);
+}
+
+.curtain-fold::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(0deg,
+      transparent 0px,
+      rgba(0, 0, 0, 0.025) 1px,
+      transparent 3px),
+    linear-gradient(180deg,
+      rgba(255, 255, 255, 0.05) 0%,
+      transparent 14%,
+      transparent 86%,
+      rgba(0, 0, 0, 0.18) 100%);
+  pointer-events: none;
+}
+
+.curtain-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(118deg, transparent 35%, rgba(255, 220, 180, 0.035) 50%, transparent 65%);
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+.curtain-seam {
+  position: absolute;
+  top: clamp(22px, 4vh, 42px);
+  bottom: 0;
+  width: clamp(18px, 3vw, 32px);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.open-curtain--left .curtain-seam {
+  right: 0;
+  background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.5));
+}
+
+.open-curtain--right .curtain-seam {
+  left: 0;
+  background: linear-gradient(270deg, transparent, rgba(0, 0, 0, 0.5));
+}
+
+.curtain-hint {
+  position: absolute;
+  bottom: 14%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+  font-family: 'Amiri', 'Scheherazade New', serif;
+  font-size: clamp(1.1rem, 4vw, 1.55rem);
+  font-weight: 700;
+  color: rgba(255, 248, 240, 0.95);
+  text-shadow:
+    0 0 30px rgba(212, 175, 55, 0.35),
+    0 2px 20px rgba(0, 0, 0, 0.85);
+  white-space: nowrap;
+  pointer-events: none;
+  animation: curtainHintPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes curtainHintPulse {
+  0%, 100% { opacity: 0.55; transform: translateX(-50%) translateY(0); }
+  50% { opacity: 1; transform: translateX(-50%) translateY(-8px); }
+}
+
+@media (max-width: 640px) {
+  .curtain-fold:nth-child(n+9) { display: none; }
+  .curtain-lamp--left { left: 6%; }
+  .curtain-lamp--right { right: 6%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .curtain-layer { display: none !important; }
+}

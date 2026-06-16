@@ -1,0 +1,483 @@
+:root {
+  --ivory: #F8F2EA;
+  --burgundy: #6B1520;
+  --burgundy-deep: #4A1018;
+  --gold: #C9A227;
+  --gold-light: #E8D48A;
+  --cream: #FFF9F0;
+  --vh: 100vh;
+  --vh: 100dvh;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%;
+  height: var(--vh);
+  overflow: hidden;
+  font-family: 'Scheherazade New', 'Amiri', serif;
+  background: var(--ivory);
+  color: var(--burgundy-deep);
+  -webkit-font-smoothing: antialiased;
+  touch-action: manipulation;
+}
+
+body { direction: rtl; }
+
+/* ─── Particles ─── */
+#particles {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ─── Main invite shell ─── */
+.invite {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.invite-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(201, 162, 39, 0.06) 0%, transparent 55%),
+    radial-gradient(ellipse at 15% 85%, rgba(107, 21, 32, 0.04) 0%, transparent 45%),
+    radial-gradient(ellipse at 85% 85%, rgba(107, 21, 32, 0.04) 0%, transparent 45%),
+    var(--ivory);
+  pointer-events: none;
+}
+
+/* ─── Lamps ─── */
+.invite-lamps {
+  position: relative;
+  z-index: 10;
+  flex-shrink: 0;
+  height: clamp(72px, 14vh, 120px);
+  pointer-events: none;
+}
+
+.lamp-unit {
+  position: absolute;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  opacity: 0;
+}
+
+.lamp-unit--left  { left: clamp(4%, 8vw, 12%); }
+.lamp-unit--right { right: clamp(4%, 8vw, 12%); }
+
+.lamp-chain {
+  display: block;
+  width: 2px;
+  height: clamp(18px, 3.5vh, 32px);
+  background: linear-gradient(180deg, var(--gold) 0%, rgba(201, 162, 39, 0.4) 100%);
+  border-radius: 1px;
+}
+
+.lamp-img {
+  width: clamp(52px, 11vw, 88px);
+  height: auto;
+  filter: drop-shadow(0 4px 12px rgba(107, 21, 32, 0.15));
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ─── Stage grid ─── */
+.invite-stage {
+  position: relative;
+  z-index: 5;
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) minmax(0, 1fr);
+  grid-template-rows: 1fr;
+  align-items: end;
+  gap: 0;
+  padding: 0 clamp(8px, 2vw, 24px) max(8px, env(safe-area-inset-bottom));
+  min-height: 0;
+}
+
+.side {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 0;
+  opacity: 0;
+}
+
+.side--left  { justify-content: flex-start; }
+.side--right { justify-content: flex-end; }
+
+.side-inner {
+  position: relative;
+  height: min(78vh, 680px);
+  width: 100%;
+  max-width: min(48vw, 420px);
+}
+
+.side-figure {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  pointer-events: none;
+  user-select: none;
+}
+
+.side--left .side-figure {
+  object-position: left bottom;
+  filter: drop-shadow(4px 8px 24px rgba(107, 21, 32, 0.12));
+}
+
+/* Incense smoke */
+.incense-smoke {
+  position: absolute;
+  bottom: 38%;
+  left: 58%;
+  width: 40px;
+  height: 120px;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.smoke-puff {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: rgba(180, 175, 165, 0.35);
+  filter: blur(6px);
+}
+
+.smoke-puff:nth-child(1) { left: 45%; animation: smokeRise 5s ease-out infinite; }
+.smoke-puff:nth-child(2) { left: 55%; animation: smokeRise 5.5s ease-out infinite 0.8s; width: 8px; height: 8px; }
+.smoke-puff:nth-child(3) { left: 50%; animation: smokeRise 4.8s ease-out infinite 1.6s; width: 12px; height: 12px; }
+.smoke-puff:nth-child(4) { left: 48%; animation: smokeRise 6s ease-out infinite 2.4s; width: 7px; height: 7px; }
+.smoke-puff:nth-child(5) { left: 52%; animation: smokeRise 5.2s ease-out infinite 3.2s; width: 9px; height: 9px; }
+
+@keyframes smokeRise {
+  0% { opacity: 0; transform: translateY(0) scale(0.6); }
+  15% { opacity: 0.55; }
+  100% { opacity: 0; transform: translateY(-110px) scale(2.8) translateX(12px); }
+}
+
+/* ─── Center typography ─── */
+.invite-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: clamp(12px, 3vh, 32px) clamp(8px, 2vw, 16px);
+  align-self: center;
+  opacity: 0;
+  z-index: 8;
+}
+
+.invite-title {
+  font-family: 'Aref Ruqaa', serif;
+  font-weight: 700;
+  font-size: clamp(2.8rem, 11vw, 5.5rem);
+  line-height: 1.05;
+  color: var(--burgundy);
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 20px rgba(107, 21, 32, 0.08);
+  white-space: nowrap;
+}
+
+.ornament-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(280px, 85%);
+  margin: clamp(10px, 2vh, 18px) 0 clamp(8px, 1.5vh, 14px);
+}
+
+.ornament-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold) 20%, var(--gold-light) 50%, var(--gold) 80%, transparent);
+}
+
+.ornament-heart {
+  font-size: 0.65rem;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.invite-subtitle {
+  font-family: 'Scheherazade New', serif;
+  font-size: clamp(1rem, 3.8vw, 1.45rem);
+  font-weight: 600;
+  color: var(--burgundy);
+  line-height: 1.55;
+  max-width: 22em;
+  margin-bottom: clamp(14px, 2.5vh, 24px);
+}
+
+.leaf-icon {
+  color: var(--gold);
+  font-size: 0.85em;
+  opacity: 0.85;
+  margin: 0 0.15em;
+}
+
+.invite-details {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.5vh, 14px);
+}
+
+.detail-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: 'Scheherazade New', serif;
+  font-size: clamp(0.95rem, 3.2vw, 1.2rem);
+  font-weight: 600;
+  color: var(--burgundy-deep);
+  line-height: 1.4;
+}
+
+.detail-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.ornament-bottom {
+  width: 48px;
+  height: 20px;
+  margin-top: clamp(12px, 2vh, 20px);
+  background:
+    radial-gradient(ellipse at 50% 0%, var(--gold) 0%, transparent 70%),
+    radial-gradient(circle at 30% 60%, var(--gold-light) 0%, transparent 50%),
+    radial-gradient(circle at 70% 60%, var(--gold-light) 0%, transparent 50%);
+  opacity: 0.7;
+}
+
+/* ─── Bride right side ─── */
+.bride-wrap {
+  position: relative;
+  height: min(72vh, 620px);
+  width: 100%;
+  max-width: min(48vw, 400px);
+}
+
+.bride-body {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  transform-origin: 50% 92%;
+  will-change: transform;
+}
+
+.bride-stack {
+  position: relative;
+  height: 100%;
+  width: 100%;
+}
+
+.side--right .side-figure {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-position: right bottom;
+  filter: drop-shadow(-4px 8px 24px rgba(107, 21, 32, 0.14));
+}
+
+.bride-veil {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: right bottom;
+  clip-path: polygon(0% 0%, 100% 0%, 100% 52%, 72% 58%, 40% 52%, 0% 46%);
+  transform-origin: 55% 12%;
+  opacity: 0.96;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.bride-shimmer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.bride-glint {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(255, 244, 210, 0.9) 0%, rgba(201, 162, 39, 0.3) 45%, transparent 72%);
+  mix-blend-mode: soft-light;
+  opacity: 0;
+}
+
+.bride-glint--1 { top: 38%; left: 42%; width: 14%; height: 4%; }
+.bride-glint--2 { top: 58%; left: 28%; width: 10%; height: 3.5%; }
+.bride-glint--3 { top: 58%; right: 28%; width: 10%; height: 3.5%; }
+
+.bride-particles {
+  position: absolute;
+  inset: -5% -10% 0;
+  z-index: 3;
+  width: calc(100% + 20%);
+  height: calc(100% + 5%);
+  pointer-events: none;
+}
+
+/* ─── Controls & brand ─── */
+.controls {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  left: max(14px, env(safe-area-inset-left));
+  z-index: 600;
+  padding: 6px;
+  border-radius: 30px;
+  background: rgba(248, 242, 234, 0.85);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(201, 162, 39, 0.25);
+}
+
+.ctrl-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 162, 39, 0.5);
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--gold);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ctrl-btn svg { width: 16px; height: 16px; }
+.ctrl-btn .off { display: none; }
+.ctrl-btn.muted .on { display: none; }
+.ctrl-btn.muted .off { display: block; }
+
+.brand {
+  position: fixed;
+  bottom: max(8px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 600;
+}
+
+.brand a {
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.55rem;
+  color: var(--burgundy);
+  opacity: 0.35;
+  text-decoration: none;
+}
+
+/* ─── Tablet / small desktop ─── */
+@media (max-width: 900px) {
+  .invite-stage {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.1fr) minmax(0, 0.95fr);
+  }
+
+  .side-inner,
+  .bride-wrap {
+    max-width: min(44vw, 340px);
+  }
+
+  .side-inner { height: min(70vh, 560px); }
+  .bride-wrap { height: min(66vh, 520px); }
+}
+
+/* ─── Mobile ─── */
+@media (max-width: 640px) {
+  .invite-lamps {
+    height: clamp(64px, 12vh, 96px);
+  }
+
+  .lamp-unit--left  { left: 6%; }
+  .lamp-unit--right { right: 6%; }
+
+  .lamp-img {
+    width: clamp(44px, 14vw, 64px);
+  }
+
+  .invite-stage {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr;
+    align-items: end;
+    padding-bottom: max(6px, env(safe-area-inset-bottom));
+  }
+
+  .invite-center {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    padding: clamp(8px, 2vh, 16px) 12px;
+    align-self: start;
+  }
+
+  .invite-title {
+    font-size: clamp(2.4rem, 13vw, 3.6rem);
+  }
+
+  .invite-subtitle {
+    font-size: clamp(0.9rem, 4vw, 1.15rem);
+  }
+
+  .side--left {
+    grid-column: 1;
+    grid-row: 2;
+    justify-content: flex-start;
+  }
+
+  .side--right {
+    grid-column: 2;
+    grid-row: 2;
+    justify-content: flex-end;
+  }
+
+  .side-inner {
+    height: min(42vh, 320px);
+    max-width: 100%;
+  }
+
+  .bride-wrap {
+    height: min(40vh, 300px);
+    max-width: 100%;
+  }
+
+  .incense-smoke {
+    bottom: 35%;
+    left: 55%;
+    transform: scale(0.75);
+  }
+}
+
+@media (max-width: 380px) {
+  .invite-title { font-size: 2.2rem; }
+  .leaf-icon { display: none; }
+  .invite-subtitle { font-size: 0.88rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+  }
+}
+
