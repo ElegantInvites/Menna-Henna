@@ -176,16 +176,19 @@
 .henna-dancer-rig {
   position: relative;
   z-index: 3;
-  height: 100%;
+  flex: 1 1 auto;
   width: 100%;
   max-width: 300px;
   min-height: 360px;
+  height: auto;
+  align-self: stretch;
   will-change: transform;
 }
 
 .henna-dancer-stack {
   position: relative;
   height: 100%;
+  min-height: inherit;
   width: 100%;
 }
 
@@ -409,21 +412,40 @@
     gap: 0;
   }
 
-  .henna-dancer-zone {
-    min-height: 220px;
-    padding: 0 8% 2%;
-  }
-
-  .henna-dancer-rig {
-    max-width: 200px;
-    min-height: 200px;
+  .henna-content-zone {
+    order: 1;
+    padding: 0.5rem 6% 1rem;
   }
 
   .henna-night-divider {
+    order: 2;
     flex-direction: row;
     width: 100%;
     padding: 0.75rem 10%;
     gap: 0.75rem;
+  }
+
+  .henna-dancer-zone {
+    order: 3;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    width: 100%;
+    min-height: clamp(260px, 62vw, 360px);
+    height: clamp(260px, 62vw, 360px);
+    padding: 0 6% 1.25rem;
+  }
+
+  .henna-dancer-rig {
+    width: min(240px, 72vw);
+    max-width: none;
+    min-height: 100%;
+    height: 100%;
+    flex: 1 1 auto;
+  }
+
+  .henna-dancer-stack {
+    min-height: 100%;
   }
 
   .henna-divider-line {
@@ -443,10 +465,6 @@
     transform: scaleX(-1);
   }
 
-  .henna-content-zone {
-    padding: 0.5rem 6% 1.75rem;
-  }
-
   .henna-content-card {
     max-width: 100%;
   }
@@ -454,10 +472,16 @@
   .henna-night-glow {
     left: 50%;
     transform: translateX(-50%);
-    width: 70%;
-    height: 50%;
-    bottom: auto;
-    top: 18%;
+    width: 75%;
+    height: 55%;
+    bottom: 2%;
+    top: auto;
+  }
+
+  .henna-dancer-spotlight {
+    width: min(90%, 260px);
+    height: 85%;
+    bottom: 6%;
   }
 
   .henna-lamp--left { left: 5%; }
@@ -479,6 +503,16 @@
 
   .henna-lamp--center {
     margin-left: calc(clamp(28px, 10vw, 40px) / -2);
+  }
+
+  .henna-dancer-zone {
+    min-height: clamp(240px, 68vw, 320px);
+    height: clamp(240px, 68vw, 320px);
+    padding-bottom: 1rem;
+  }
+
+  .henna-dancer-rig {
+    width: min(220px, 78vw);
   }
 }
 
