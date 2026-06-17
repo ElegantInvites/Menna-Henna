@@ -1,163 +1,427 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#F8F2EA">
-  <meta name="description" content="حنة منه — دعوة حنة فاخرة">
-  <title>حنة منه</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Scheherazade+New:wght@400;600;700&family=Cairo:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=22">
-  <link rel="stylesheet" href="css/curtain.css?v=1">
-</head>
-<body>
-
-  <canvas id="particles" aria-hidden="true"></canvas>
-
-  <div class="invite" id="invite">
-    <div class="invite-bg" aria-hidden="true"></div>
-
-    <header class="invite-lamps">
-      <div class="lamp-unit lamp-unit--left" id="lamp-l">
-        <span class="lamp-chain" aria-hidden="true"></span>
-        <img class="lamp-img" src="assets/chandelier.png?v=8" alt="" draggable="false">
-      </div>
-      <div class="lamp-unit lamp-unit--right" id="lamp-r">
-        <span class="lamp-chain" aria-hidden="true"></span>
-        <img class="lamp-img" src="assets/chandelier.png?v=8" alt="" draggable="false">
-      </div>
-    </header>
-
-    <main class="invite-stage">
-      <aside class="side side--left" id="side-left">
-        <div class="side-inner">
-          <img class="side-figure side-figure--props" src="assets/henna-ground.png?v=4" alt="" draggable="false">
-          <div class="incense-smoke" id="incense-smoke" aria-hidden="true">
-            <span class="smoke-puff"></span>
-            <span class="smoke-puff"></span>
-            <span class="smoke-puff"></span>
-            <span class="smoke-puff"></span>
-            <span class="smoke-puff"></span>
-          </div>
-        </div>
-      </aside>
-
-      <section class="invite-center" id="invite-center">
-        <h1 class="invite-title" id="invite-title">حنة منه</h1>
-
-        <div class="ornament-divider" aria-hidden="true">
-          <span class="ornament-line"></span>
-          <span class="ornament-heart">♥</span>
-          <span class="ornament-line"></span>
-        </div>
-
-        <p class="invite-subtitle" id="invite-subtitle">
-          <span class="leaf-icon" aria-hidden="true">❧</span>
-          ومن الحناء تبدأ أجمل الحكايات
-          <span class="leaf-icon" aria-hidden="true">❧</span>
-        </p>
-
-        <div class="invite-details" id="invite-details">
-          <p class="detail-row">
-            <svg class="detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-            <span>15 أغسطس 2026</span>
-          </p>
-        </div>
-
-        <div class="ornament-bottom" aria-hidden="true"></div>
-      </section>
-
-      <aside class="side side--right" id="side-right">
-        <div class="bride-wrap" id="bride-wrap">
-          <canvas class="bride-particles" id="bride-particles" aria-hidden="true"></canvas>
-          <div class="bride-body" id="bride-body">
-            <div class="bride-stack">
-              <img class="side-figure side-figure--bride" id="bride-figure" src="assets/bride.png?v=4" alt="" draggable="false">
-              <img class="bride-veil" src="assets/bride.png?v=4" alt="" draggable="false" aria-hidden="true">
-            </div>
-          </div>
-          <div class="bride-shimmer" aria-hidden="true">
-            <span class="bride-glint bride-glint--1"></span>
-            <span class="bride-glint bride-glint--2"></span>
-            <span class="bride-glint bride-glint--3"></span>
-          </div>
-        </div>
-      </aside>
-    </main>
-  </div>
-
-  <header class="controls">
-    <button class="ctrl-btn" id="btn-music" aria-label="Music">
-      <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-      <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
-    </button>
-  </header>
-
-  <div class="curtain-layer" id="curtain-layer">
-    <canvas class="curtain-particles" id="curtain-particles" aria-hidden="true"></canvas>
-
-    <header class="curtain-lamps" aria-hidden="true">
-      <div class="curtain-lamp curtain-lamp--left" id="curtain-lamp-l">
-        <span class="curtain-lamp-chain"></span>
-        <img class="curtain-lamp-img" src="assets/chandelier.png?v=8" alt="" draggable="false">
-      </div>
-      <div class="curtain-lamp curtain-lamp--right" id="curtain-lamp-r">
-        <span class="curtain-lamp-chain"></span>
-        <img class="curtain-lamp-img" src="assets/chandelier.png?v=8" alt="" draggable="false">
-      </div>
-    </header>
-
-    <div class="open-curtain open-curtain--left" id="curtain-left">
-      <div class="curtain-pelmet"></div>
-      <div class="curtain-body" id="curtain-body-l">
-        <div class="curtain-fold"></div>
-        <div class="curtain-fold"></div>
-        <div class="curtain-fold"></div>
-        <div class="curtain-fold"></div>
-        <div class="curtain-fold"></div>
-        <div class="curtain-fold"></div>
-        <div class="curtain-fold"></div>
-        <div class="curtain-fold"></div>
-        <div class="curtain-fold"></div>
-        <div class="curtain-fold"></div>
-        <div class="curtain-fold"></div>
-        <div class="curtain-sheen"></div>
-      </div>
-      <div class="curtain-seam"></div>
-    </div>
-
-    <div class="open-curtain open-curtain--right" id="curtain-right">
-      <div class="curtain-pelmet"></div>
-      <div class="curtain-body" id="curtain-body-r">
-        <div class="curtain-fold"></div>
-        <div class="curtain-fold"></div>
-        <div class="curtain-fold"></div>
-        <div class="curtain-fold"></div>
-        <div class="curtain-fold"></div>
-        <div class="curtain-fold"></div>
-        <div class="curtain-fold"></div>
-        <div class="curtain-fold"></div>
-        <div class="curtain-fold"></div>
-        <div class="curtain-fold"></div>
-        <div class="curtain-fold"></div>
-        <div class="curtain-sheen"></div>
-      </div>
-      <div class="curtain-seam"></div>
-    </div>
-
-    <p class="curtain-hint" id="curtain-hint">اضغط لفتح الستارة</p>
-  </div>
-
-  <footer class="brand">
-    <a href="https://www.instagram.com/elegantinvites2_/" target="_blank" rel="noopener">Designed by Elegant Invites</a>
-  </footer>
-
-  <audio id="bg-music" loop preload="auto" playsinline src="assets/music.mp3"></audio>
-
-  <script src="js/gsap.min.js"></script>
-  <script src="js/script.js?v=22"></script>
-</body>
-</html>
-
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#F8F3EB">
+  <meta name="description" content="حنة منه — دعوة حنة فاخرة">
+  <title>حنة منه</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Reem+Kufi:wght@400;500;600;700&family=Scheherazade+New:wght@400;600;700&family=Cairo:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=29">
+  <link rel="stylesheet" href="css/curtain.css?v=1">
+  <link rel="stylesheet" href="css/sections.css?v=3">
+  <link rel="stylesheet" href="css/henna-night.css?v=3">
+</head>
+<body class="scroll-locked">
+
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <main class="page-scroll" id="page-scroll">
+
+  <section class="page-section hero-section" id="hero" aria-label="حنة منه">
+  <div class="invite" id="invite">
+    <div class="invite-bg" aria-hidden="true">
+      <div class="invite-bg-glow" aria-hidden="true"></div>
+      <div class="invite-bg-dust" aria-hidden="true"></div>
+      <div class="hero-corner-floral hero-corner-floral--tl" aria-hidden="true"></div>
+      <div class="hero-corner-floral hero-corner-floral--tr" aria-hidden="true"></div>
+    </div>
+
+    <header class="invite-lamps">
+      <div class="lamp-unit lamp-unit--left" id="lamp-l">
+        <span class="lamp-chain" aria-hidden="true"></span>
+        <img class="lamp-img" src="assets/chandelier.png?v=8" alt="" draggable="false">
+      </div>
+      <div class="lamp-unit lamp-unit--right" id="lamp-r">
+        <span class="lamp-chain" aria-hidden="true"></span>
+        <img class="lamp-img" src="assets/chandelier.png?v=8" alt="" draggable="false">
+      </div>
+    </header>
+
+    <main class="invite-stage">
+      <aside class="side side--left" id="side-left">
+        <div class="side-inner props-composition">
+          <div class="props-floor-shadow" aria-hidden="true"></div>
+          <div class="props-flowers" aria-hidden="true">
+            <span class="hero-flower hero-flower--p1"></span>
+            <span class="hero-flower hero-flower--p2"></span>
+            <span class="hero-flower hero-flower--p3"></span>
+            <span class="hero-flower hero-flower--p4"></span>
+            <span class="hero-leaf hero-leaf--p1"></span>
+            <span class="hero-leaf hero-leaf--p2"></span>
+          </div>
+          <img class="side-figure side-figure--props" src="assets/henna-ground.png?v=4" alt="" draggable="false">
+          <div class="incense-smoke" id="incense-smoke" aria-hidden="true">
+            <span class="smoke-puff"></span>
+            <span class="smoke-puff"></span>
+            <span class="smoke-puff"></span>
+            <span class="smoke-puff"></span>
+            <span class="smoke-puff"></span>
+          </div>
+        </div>
+      </aside>
+
+      <section class="invite-center" id="invite-center">
+        <h1 class="invite-title" id="invite-title">حنة منه</h1>
+
+        <div class="ornament-divider" aria-hidden="true">
+          <span class="ornament-flourish">✦</span>
+          <span class="ornament-line"></span>
+          <span class="ornament-heart">♥</span>
+          <span class="ornament-line"></span>
+          <span class="ornament-flourish">✦</span>
+        </div>
+
+        <p class="invite-subtitle" id="invite-subtitle">
+          <span class="leaf-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8 6 4 8 4 13c0 3.3 2.7 6 6 6 1.2 0 2.3-.4 3.2-1 1 .6 2 1 3.2 1 3.3 0 6-2.7 6-6 0-5-4-7-8-11z"/></svg>
+          </span>
+          ومن الحناء تبدأ أجمل الحكايات
+          <span class="leaf-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8 6 4 8 4 13c0 3.3 2.7 6 6 6 1.2 0 2.3-.4 3.2-1 1 .6 2 1 3.2 1 3.3 0 6-2.7 6-6 0-5-4-7-8-11z"/></svg>
+          </span>
+        </p>
+
+        <div class="invite-details" id="invite-details">
+          <p class="detail-row detail-row--date">
+            <svg class="detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            <span class="detail-date" dir="ltr">2026 / 8 / 6</span>
+          </p>
+          <p class="detail-row detail-row--location">
+            <svg class="detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s7-4.5 7-11a7 7 0 1 0-14 0c0 6.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <span>طنطا / شارع المعتصم من البحر</span>
+          </p>
+        </div>
+
+        <div class="ornament-bottom" aria-hidden="true">
+          <span class="ornament-bottom-flourish">❧</span>
+        </div>
+      </section>
+
+      <aside class="side side--right" id="side-right">
+        <div class="side-inner bride-composition">
+        <div class="bride-wrap" id="bride-wrap">
+          <div class="bride-floor-shadow" aria-hidden="true"></div>
+          <div class="bride-flowers" aria-hidden="true">
+            <span class="hero-flower hero-flower--b1"></span>
+            <span class="hero-flower hero-flower--b2"></span>
+            <span class="hero-flower hero-flower--b3"></span>
+            <span class="hero-leaf hero-leaf--b1"></span>
+            <span class="hero-leaf hero-leaf--b2"></span>
+          </div>
+          <canvas class="bride-particles" id="bride-particles" aria-hidden="true"></canvas>
+          <div class="bride-body" id="bride-body">
+            <div class="bride-stack">
+              <img class="side-figure side-figure--bride" id="bride-figure" src="assets/bride.png?v=5" alt="" draggable="false">
+              <img class="bride-veil" src="assets/bride.png?v=5" alt="" draggable="false" aria-hidden="true">
+            </div>
+          </div>
+          <div class="bride-shimmer" aria-hidden="true">
+            <span class="bride-glint bride-glint--1"></span>
+            <span class="bride-glint bride-glint--2"></span>
+            <span class="bride-glint bride-glint--3"></span>
+          </div>
+        </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+  </section>
+
+  <!-- Section 2: Countdown -->
+  <section class="page-section sec-countdown" id="countdown" aria-label="العد التنازلي">
+    <div class="sec-inner reveal-up">
+      <div class="sec-ornament sec-ornament--top" aria-hidden="true"></div>
+      <h2 class="sec-title">باقي على ليلة الحناء</h2>
+      <div class="countdown-grid" id="countdown-grid">
+        <div class="countdown-box"><span class="countdown-num" id="cd-days">00</span><span class="countdown-label">يوم</span></div>
+        <div class="countdown-box"><span class="countdown-num" id="cd-hours">00</span><span class="countdown-label">ساعة</span></div>
+        <div class="countdown-box"><span class="countdown-num" id="cd-mins">00</span><span class="countdown-label">دقيقة</span></div>
+        <div class="countdown-box"><span class="countdown-num" id="cd-secs">00</span><span class="countdown-label">ثانية</span></div>
+      </div>
+      <div class="sec-ornament sec-ornament--bottom" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ليلة الحناء — Belly dance cinematic scene -->
+  <section class="page-section sec-henna-night" id="henna-night" aria-label="ليلة الحناء">
+    <h2 class="henna-night-title reveal-up">ليلة الحناء</h2>
+    <div class="henna-night-stage" id="henna-night-stage">
+      <canvas class="henna-night-particles" id="henna-night-particles" aria-hidden="true"></canvas>
+      <canvas class="henna-night-petals" id="henna-night-petals" aria-hidden="true"></canvas>
+      <div class="henna-night-glow" id="henna-night-glow" aria-hidden="true"></div>
+
+      <header class="henna-night-lamps" aria-hidden="true">
+        <div class="henna-lamp henna-lamp--left" id="henna-lamp-l">
+          <span class="henna-lamp-chain"></span>
+          <div class="henna-lamp-swing">
+            <img class="henna-lamp-img" src="assets/chandelier.png?v=8" alt="" draggable="false">
+          </div>
+        </div>
+        <div class="henna-lamp henna-lamp--center" id="henna-lamp-c">
+          <span class="henna-lamp-chain"></span>
+          <div class="henna-lamp-swing">
+            <img class="henna-lamp-img" src="assets/chandelier.png?v=8" alt="" draggable="false">
+          </div>
+        </div>
+        <div class="henna-lamp henna-lamp--right" id="henna-lamp-r">
+          <span class="henna-lamp-chain"></span>
+          <div class="henna-lamp-swing">
+            <img class="henna-lamp-img" src="assets/chandelier.png?v=8" alt="" draggable="false">
+          </div>
+        </div>
+      </header>
+
+      <div class="henna-night-layout">
+        <div class="henna-dancer-zone" id="henna-dancer-zone">
+          <div class="henna-dancer-spotlight" id="henna-dancer-spotlight" aria-hidden="true"></div>
+          <div class="henna-night-smoke" id="henna-night-smoke" aria-hidden="true">
+            <span class="henna-smoke-puff"></span>
+            <span class="henna-smoke-puff"></span>
+            <span class="henna-smoke-puff"></span>
+            <span class="henna-smoke-puff"></span>
+          </div>
+          <div class="henna-dancer-rig" id="henna-dancer-rig">
+            <div class="henna-dancer-stack">
+              <img class="henna-dancer-layer henna-dancer-figure" id="henna-dancer" src="assets/belly-dancer.png?v=4" alt="" draggable="false">
+              <img class="henna-dancer-layer henna-dancer-skirt" src="assets/belly-dancer.png?v=4" alt="" draggable="false" aria-hidden="true">
+            </div>
+          </div>
+        </div>
+
+        <div class="henna-night-divider" id="henna-night-divider" aria-hidden="true">
+          <span class="henna-divider-ornament henna-divider-ornament--top">❧</span>
+          <span class="henna-divider-line"></span>
+          <span class="henna-divider-gem">◆</span>
+          <span class="henna-divider-line"></span>
+          <span class="henna-divider-ornament henna-divider-ornament--bottom">❧</span>
+        </div>
+
+        <div class="henna-content-zone" id="henna-content-zone">
+          <article class="henna-content-card" id="henna-content-card">
+            <div class="henna-card-ornaments" aria-hidden="true">
+              <span class="henna-card-corner henna-card-corner--tl"></span>
+              <span class="henna-card-corner henna-card-corner--tr"></span>
+              <span class="henna-card-corner henna-card-corner--bl"></span>
+              <span class="henna-card-corner henna-card-corner--br"></span>
+              <span class="henna-card-shimmer" id="henna-card-shimmer"></span>
+            </div>
+            <div class="henna-card-smoke" aria-hidden="true">
+              <span class="henna-card-smoke-puff"></span>
+              <span class="henna-card-smoke-puff"></span>
+            </div>
+            <h3 class="henna-card-title" id="henna-card-title">
+              <span class="henna-card-title-text">أجواء من الفرح والبهجة</span>
+            </h3>
+            <p class="henna-card-text" id="henna-card-text">
+              <span class="henna-card-line">ليلة مليئة بالرقص والأنغام والذكريات الجميلة،</span>
+              <span class="henna-card-line">نحتفل فيها ببداية أجمل الفصول.</span>
+            </p>
+            <ul class="henna-card-features" id="henna-card-features">
+              <li class="henna-card-feature"><span class="henna-feature-icon" aria-hidden="true">✨</span><span class="henna-feature-label">رقصات تراثية</span></li>
+              <li class="henna-card-feature"><span class="henna-feature-icon" aria-hidden="true">✨</span><span class="henna-feature-label">أجواء حناء مميزة</span></li>
+              <li class="henna-card-feature"><span class="henna-feature-icon" aria-hidden="true">✨</span><span class="henna-feature-label">موسيقى واحتفال</span></li>
+              <li class="henna-card-feature"><span class="henna-feature-icon" aria-hidden="true">✨</span><span class="henna-feature-label">ذكريات لا تُنسى</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Event Details -->
+  <section class="page-section sec-details" id="details" aria-label="تفاصيل الحفل">
+    <div class="sec-inner reveal-up">
+      <h2 class="sec-title">تفاصيل الحفل</h2>
+      <div class="glass-card details-card">
+        <article class="detail-card-item">
+          <div class="detail-card-icon" aria-hidden="true">📅</div>
+          <div class="detail-card-body">
+            <h3>التاريخ</h3>
+            <p>15 أغسطس 2026</p>
+          </div>
+        </article>
+        <article class="detail-card-item">
+          <div class="detail-card-icon" aria-hidden="true">🕗</div>
+          <div class="detail-card-body">
+            <h3>الوقت</h3>
+            <p>8:00 مساءً</p>
+          </div>
+        </article>
+        <article class="detail-card-item">
+          <div class="detail-card-icon" aria-hidden="true">📍</div>
+          <div class="detail-card-body">
+            <h3>المكان</h3>
+            <p>طنطا - شارع المعتصم من البحر</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Timeline -->
+  <section class="page-section sec-timeline" id="timeline" aria-label="برنامج الحفل">
+    <div class="sec-inner reveal-up">
+      <h2 class="sec-title">برنامج الليلة</h2>
+      <ol class="timeline">
+        <li class="timeline-item reveal-up">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-content">
+            <h3>استقبال الضيوف</h3>
+            <time>7:30 مساءً</time>
+          </div>
+        </li>
+        <li class="timeline-item reveal-up">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-content">
+            <h3>بداية الحفل</h3>
+            <time>8:00 مساءً</time>
+          </div>
+        </li>
+        <li class="timeline-item reveal-up">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-content">
+            <h3>فقرة الحناء</h3>
+            <time>9:00 مساءً</time>
+          </div>
+        </li>
+        <li class="timeline-item reveal-up">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-content">
+            <h3>التصوير والاحتفال</h3>
+            <time>10:00 مساءً</time>
+          </div>
+        </li>
+        <li class="timeline-item reveal-up">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-content">
+            <h3>ختام الحفل</h3>
+            <time>11:30 مساءً</time>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Section 6: Message -->
+  <section class="page-section sec-message" id="message" aria-label="رسالة خاصة">
+    <div class="sec-inner reveal-up">
+      <div class="glass-card message-card">
+        <h2 class="sec-title sec-title--in-card">رسالة خاصة</h2>
+        <p class="message-text">وجودكم بيننا يزيد فرحتنا جمالاً ويسعد قلوبنا</p>
+        <div class="ornament-divider" aria-hidden="true">
+          <span class="ornament-line"></span>
+          <span class="ornament-heart">♥</span>
+          <span class="ornament-line"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Location -->
+  <section class="page-section sec-location" id="location" aria-label="الموقع">
+    <div class="sec-inner reveal-up">
+      <h2 class="sec-title">الموقع</h2>
+      <div class="map-frame">
+        <iframe
+          class="map-embed"
+          title="موقع الحفل"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=%D8%B7%D9%86%D8%B7%D8%A7+%D8%B4%D8%A7%D8%B1%D8%B9+%D8%A7%D9%84%D9%85%D8%B9%D8%AA%D8%B5%D9%85+%D9%85%D9%86+%D8%A7%D9%84%D8%A8%D8%AD%D8%B1&hl=ar&z=15&output=embed"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%D8%B7%D9%86%D8%B7%D8%A7+%D8%B4%D8%A7%D8%B1%D8%B9+%D8%A7%D9%84%D9%85%D8%B9%D8%AA%D8%B5%D9%85+%D9%85%D9%86+%D8%A7%D9%84%D8%A8%D8%AD%D8%B1" target="_blank" rel="noopener">
+        اضغط للوصول إلى الموقع
+      </a>
+    </div>
+  </section>
+
+  <!-- Section 8: Final Scene -->
+  <section class="page-section sec-finale" id="finale" aria-label="ختام الدعوة">
+    <canvas class="petals-canvas" id="petals-canvas" aria-hidden="true"></canvas>
+    <div class="sec-inner finale-inner reveal-up">
+      <p class="finale-line finale-line--1" id="finale-line-1">ننتظركم بكل الحب</p>
+      <p class="finale-line finale-line--2 shimmer-text" id="finale-line-2">منة</p>
+      <footer class="brand brand--inline">
+        <a href="https://www.instagram.com/elegantinvites2_/" target="_blank" rel="noopener">Designed by Elegant Invites</a>
+      </footer>
+    </div>
+  </section>
+
+  </main>
+
+  <header class="controls">
+    <button class="ctrl-btn" id="btn-music" aria-label="Music">
+      <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+    </button>
+  </header>
+
+  <div class="curtain-layer" id="curtain-layer">
+    <canvas class="curtain-particles" id="curtain-particles" aria-hidden="true"></canvas>
+
+    <header class="curtain-lamps" aria-hidden="true">
+      <div class="curtain-lamp curtain-lamp--left" id="curtain-lamp-l">
+        <span class="curtain-lamp-chain"></span>
+        <img class="curtain-lamp-img" src="assets/chandelier.png?v=8" alt="" draggable="false">
+      </div>
+      <div class="curtain-lamp curtain-lamp--right" id="curtain-lamp-r">
+        <span class="curtain-lamp-chain"></span>
+        <img class="curtain-lamp-img" src="assets/chandelier.png?v=8" alt="" draggable="false">
+      </div>
+    </header>
+
+    <div class="open-curtain open-curtain--left" id="curtain-left">
+      <div class="curtain-pelmet"></div>
+      <div class="curtain-body" id="curtain-body-l">
+        <div class="curtain-fold"></div>
+        <div class="curtain-fold"></div>
+        <div class="curtain-fold"></div>
+        <div class="curtain-fold"></div>
+        <div class="curtain-fold"></div>
+        <div class="curtain-fold"></div>
+        <div class="curtain-fold"></div>
+        <div class="curtain-fold"></div>
+        <div class="curtain-fold"></div>
+        <div class="curtain-fold"></div>
+        <div class="curtain-fold"></div>
+        <div class="curtain-sheen"></div>
+      </div>
+      <div class="curtain-seam"></div>
+    </div>
+
+    <div class="open-curtain open-curtain--right" id="curtain-right">
+      <div class="curtain-pelmet"></div>
+      <div class="curtain-body" id="curtain-body-r">
+        <div class="curtain-fold"></div>
+        <div class="curtain-fold"></div>
+        <div class="curtain-fold"></div>
+        <div class="curtain-fold"></div>
+        <div class="curtain-fold"></div>
+        <div class="curtain-fold"></div>
+        <div class="curtain-fold"></div>
+        <div class="curtain-fold"></div>
+        <div class="curtain-fold"></div>
+        <div class="curtain-fold"></div>
+        <div class="curtain-fold"></div>
+        <div class="curtain-sheen"></div>
+      </div>
+      <div class="curtain-seam"></div>
+    </div>
+
+    <p class="curtain-hint" id="curtain-hint">اضغط لفتح الستارة</p>
+  </div>
+
+  <audio id="bg-music" loop preload="auto" playsinline src="assets/music.mp3"></audio>
+
+  <script src="js/gsap.min.js"></script>
+  <script src="js/script.js?v=24"></script>
+  <script src="js/sections.js?v=2"></script>
+  <script src="js/henna-night.js?v=3"></script>
+</body>
+</html>
+

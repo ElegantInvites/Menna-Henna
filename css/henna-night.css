@@ -1,0 +1,497 @@
+/* ─── ليلة الحناء — Premium showcase section ─── */
+.sec-henna-night {
+  padding: clamp(40px, 6vh, 56px) clamp(12px, 3vw, 24px) clamp(48px, 7vh, 64px);
+  border-top: 1px solid rgba(201, 162, 39, 0.2);
+  overflow: hidden;
+}
+
+.sec-henna-night::before {
+  background:
+    radial-gradient(ellipse at 20% 55%, rgba(201, 162, 39, 0.09) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 60%, rgba(107, 21, 32, 0.06) 0%, transparent 45%);
+}
+
+.henna-night-title {
+  position: relative;
+  z-index: 2;
+  font-family: 'Aref Ruqaa', serif;
+  font-weight: 700;
+  font-size: clamp(1.75rem, 5.5vw, 2.75rem);
+  color: var(--burgundy);
+  text-align: center;
+  margin-bottom: clamp(16px, 3vh, 24px);
+}
+
+.henna-night-stage {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  min-height: 520px;
+  margin: 0 auto;
+  border: 1px solid rgba(201, 162, 39, 0.32);
+  border-radius: 12px;
+  background:
+    radial-gradient(ellipse 45% 65% at 22% 68%, rgba(255, 220, 150, 0.2) 0%, transparent 58%),
+    radial-gradient(ellipse 40% 55% at 78% 50%, rgba(201, 162, 39, 0.06) 0%, transparent 60%),
+    linear-gradient(180deg, rgba(255, 249, 240, 0.65) 0%, var(--ivory) 35%, var(--cream) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    0 10px 40px rgba(107, 21, 32, 0.09);
+  overflow: hidden;
+}
+
+.henna-night-particles,
+.henna-night-petals {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.henna-night-petals {
+  z-index: 5;
+}
+
+.henna-night-glow {
+  position: absolute;
+  left: 18%;
+  bottom: 6%;
+  width: 38%;
+  height: 78%;
+  z-index: 1;
+  opacity: 0.7;
+  background: radial-gradient(ellipse at 50% 65%, rgba(255, 210, 120, 0.38) 0%, rgba(201, 162, 39, 0.1) 42%, transparent 72%);
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+/* Lanterns */
+.henna-night-lamps {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 72px;
+  z-index: 12;
+  pointer-events: none;
+}
+
+.henna-lamp {
+  position: absolute;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.henna-lamp--left { left: 8%; }
+.henna-lamp--center { left: 50%; margin-left: calc(clamp(36px, 8vw, 56px) / -2); }
+.henna-lamp--right { right: 8%; }
+
+.henna-lamp-chain {
+  display: block;
+  width: 2px;
+  height: 14px;
+  background: linear-gradient(180deg, var(--gold) 0%, rgba(201, 162, 39, 0.35) 100%);
+}
+
+.henna-lamp-swing {
+  transform-origin: top center;
+  will-change: transform;
+}
+
+.henna-lamp-img {
+  width: clamp(36px, 8vw, 56px);
+  height: auto;
+  filter: drop-shadow(0 3px 12px rgba(107, 21, 32, 0.22));
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Three-column layout */
+.henna-night-layout {
+  position: relative;
+  z-index: 6;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) auto minmax(0, 1.15fr);
+  align-items: stretch;
+  min-height: 520px;
+  padding-top: 56px;
+}
+
+/* ─── LEFT: Dancer ─── */
+.henna-dancer-zone {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 2% 3% 4%;
+  min-height: 420px;
+}
+
+.henna-dancer-spotlight {
+  position: absolute;
+  left: 50%;
+  bottom: 12%;
+  transform: translateX(-50%);
+  width: min(85%, 280px);
+  height: 72%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 60%,
+    rgba(255, 248, 235, 0.55) 0%,
+    rgba(232, 212, 138, 0.2) 40%,
+    transparent 70%);
+  z-index: 1;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+.henna-night-smoke {
+  position: absolute;
+  bottom: 22%;
+  left: 42%;
+  width: 50px;
+  height: 90px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.henna-smoke-puff {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: rgba(180, 175, 165, 0.28);
+  filter: blur(6px);
+}
+
+.henna-smoke-puff:nth-child(1) { left: 42%; }
+.henna-smoke-puff:nth-child(2) { left: 58%; width: 8px; height: 8px; }
+.henna-smoke-puff:nth-child(3) { left: 50%; width: 12px; height: 12px; }
+.henna-smoke-puff:nth-child(4) { left: 46%; width: 7px; height: 7px; }
+
+.henna-dancer-rig {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  width: 100%;
+  max-width: 300px;
+  min-height: 360px;
+  will-change: transform;
+}
+
+.henna-dancer-stack {
+  position: relative;
+  height: 100%;
+  width: 100%;
+}
+
+.henna-dancer-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  pointer-events: none;
+  user-select: none;
+  image-rendering: -webkit-optimize-contrast;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.henna-dancer-figure { z-index: 2; }
+
+.henna-dancer-skirt {
+  z-index: 3;
+  clip-path: polygon(0% 46%, 100% 46%, 100% 100%, 0% 100%);
+  transform-origin: 50% 52%;
+}
+
+/* ─── CENTER: Divider ─── */
+.henna-night-divider {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 2rem 0;
+  width: clamp(28px, 4vw, 44px);
+  opacity: 0;
+}
+
+.henna-divider-line {
+  flex: 1;
+  width: 1px;
+  min-height: 60px;
+  background: linear-gradient(180deg,
+    transparent 0%,
+    rgba(201, 162, 39, 0.25) 15%,
+    var(--gold) 50%,
+    rgba(201, 162, 39, 0.25) 85%,
+    transparent 100%);
+}
+
+.henna-divider-gem {
+  color: var(--gold);
+  font-size: 0.65rem;
+  line-height: 1;
+  text-shadow: 0 0 12px rgba(201, 162, 39, 0.5);
+}
+
+.henna-divider-ornament {
+  color: var(--gold);
+  font-size: 1rem;
+  line-height: 1;
+  opacity: 0.85;
+}
+
+.henna-divider-ornament--bottom {
+  transform: scaleY(-1);
+}
+
+/* ─── RIGHT: Content card ─── */
+.henna-content-zone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 5% 2.5rem 2%;
+}
+
+.henna-content-card {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  padding: clamp(1.25rem, 3vw, 1.75rem) clamp(1.1rem, 2.8vw, 1.5rem);
+  background:
+    linear-gradient(145deg, rgba(255, 252, 247, 0.97) 0%, rgba(255, 249, 240, 0.92) 100%);
+  border: 1px solid rgba(201, 162, 39, 0.38);
+  border-radius: 10px;
+  box-shadow:
+    0 8px 32px rgba(107, 21, 32, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  text-align: right;
+  will-change: transform;
+}
+
+.henna-card-ornaments {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  overflow: hidden;
+}
+
+.henna-card-corner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-color: var(--gold);
+  border-style: solid;
+  opacity: 0.7;
+}
+
+.henna-card-corner--tl { top: 8px; right: 8px; border-width: 2px 2px 0 0; }
+.henna-card-corner--tr { top: 8px; left: 8px; border-width: 2px 0 0 2px; }
+.henna-card-corner--bl { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; }
+.henna-card-corner--br { bottom: 8px; left: 8px; border-width: 0 0 2px 2px; }
+
+.henna-card-shimmer {
+  position: absolute;
+  top: 0;
+  right: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(105deg,
+    transparent 0%,
+    rgba(255, 248, 230, 0.45) 45%,
+    rgba(232, 212, 138, 0.35) 50%,
+    rgba(255, 248, 230, 0.45) 55%,
+    transparent 100%);
+  pointer-events: none;
+}
+
+.henna-card-smoke {
+  position: absolute;
+  bottom: 12px;
+  left: 16px;
+  width: 36px;
+  height: 50px;
+  pointer-events: none;
+}
+
+.henna-card-smoke-puff {
+  position: absolute;
+  bottom: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(201, 162, 39, 0.15);
+  filter: blur(4px);
+}
+
+.henna-card-smoke-puff:nth-child(1) { left: 20%; }
+.henna-card-smoke-puff:nth-child(2) { left: 55%; width: 6px; height: 6px; }
+
+.henna-card-title {
+  position: relative;
+  font-family: 'Aref Ruqaa', serif;
+  font-weight: 700;
+  font-size: clamp(1.2rem, 3.2vw, 1.55rem);
+  color: var(--burgundy);
+  margin-bottom: 0.85rem;
+  line-height: 1.45;
+  overflow: hidden;
+}
+
+.henna-card-title-text {
+  display: inline-block;
+  color: var(--burgundy);
+}
+
+.henna-card-text {
+  font-family: 'Scheherazade New', serif;
+  font-size: clamp(0.95rem, 2.4vw, 1.1rem);
+  line-height: 1.75;
+  color: var(--burgundy-deep);
+  opacity: 0.88;
+  margin-bottom: 1.1rem;
+}
+
+.henna-card-line {
+  display: block;
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.henna-card-features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.henna-card-feature {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: 'Cairo', 'Scheherazade New', serif;
+  font-size: clamp(0.82rem, 2.1vw, 0.95rem);
+  color: var(--burgundy);
+  opacity: 0;
+  transform: translateX(16px);
+}
+
+.henna-feature-icon {
+  flex-shrink: 0;
+  font-size: 0.9em;
+  filter: drop-shadow(0 0 4px rgba(201, 162, 39, 0.4));
+}
+
+.henna-feature-label {
+  line-height: 1.4;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 768px) {
+  .henna-night-stage {
+    min-height: auto;
+  }
+
+  .henna-night-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+    min-height: auto;
+    padding-top: 48px;
+    gap: 0;
+  }
+
+  .henna-dancer-zone {
+    min-height: 220px;
+    padding: 0 8% 2%;
+  }
+
+  .henna-dancer-rig {
+    max-width: 200px;
+    min-height: 200px;
+  }
+
+  .henna-night-divider {
+    flex-direction: row;
+    width: 100%;
+    padding: 0.75rem 10%;
+    gap: 0.75rem;
+  }
+
+  .henna-divider-line {
+    flex: 1;
+    width: auto;
+    height: 1px;
+    min-height: 0;
+    background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(201, 162, 39, 0.25) 15%,
+      var(--gold) 50%,
+      rgba(201, 162, 39, 0.25) 85%,
+      transparent 100%);
+  }
+
+  .henna-divider-ornament--bottom {
+    transform: scaleX(-1);
+  }
+
+  .henna-content-zone {
+    padding: 0.5rem 6% 1.75rem;
+  }
+
+  .henna-content-card {
+    max-width: 100%;
+  }
+
+  .henna-night-glow {
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70%;
+    height: 50%;
+    bottom: auto;
+    top: 18%;
+  }
+
+  .henna-lamp--left { left: 5%; }
+  .henna-lamp--right { right: 5%; }
+}
+
+@media (max-width: 640px) {
+  .henna-night-lamps {
+    height: 48px;
+  }
+
+  .henna-lamp-img {
+    width: clamp(28px, 10vw, 40px);
+  }
+
+  .henna-lamp-chain {
+    height: 10px;
+  }
+
+  .henna-lamp--center {
+    margin-left: calc(clamp(28px, 10vw, 40px) / -2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .henna-night-glow,
+  .henna-card-shimmer {
+    animation: none !important;
+  }
+
+  .henna-card-line,
+  .henna-card-feature,
+  .henna-night-divider {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

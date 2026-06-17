@@ -21,6 +21,7 @@
   let curtainSwayTweens = [];
   let curtainParticleRaf;
   let curtainParticlesActive = false;
+  let scrollUnlocked = false;
 
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => [...document.querySelectorAll(s)];
@@ -64,13 +65,13 @@
   function startCurtains() {
     if (typeof gsap === 'undefined' || !els.curtainLayer) {
       if (els.curtainLayer) els.curtainLayer.style.display = 'none';
-      playIntro();
+      startDanceIntro();
       return;
     }
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       els.curtainLayer.style.display = 'none';
-      playIntro();
+      startDanceIntro();
       return;
     }
 
@@ -246,11 +247,19 @@
       .to(els.curtainLayer, { opacity: 0, duration: 0.4, ease: E.soft }, 2.35);
   }
 
+  function unlockScroll() {
+    if (scrollUnlocked) return;
+    scrollUnlocked = true;
+    document.body.classList.remove('scroll-locked');
+    window.dispatchEvent(new CustomEvent('scroll-unlocked'));
+  }
+
   /* ─── Invitation reveal ─── */
   function playIntro() {
     if (introPlayed) return;
     introPlayed = true;
 
+    unlockScroll();
     startLampSwing();
 
     if (typeof gsap === 'undefined') {
@@ -375,7 +384,7 @@
 
     function resize() {
       w = canvas.width = window.innerWidth;
-      h = canvas.height = window.innerHeight;
+      h = canvas.height = Math.max(document.documentElement.scrollHeight, window.innerHeight);
       while (pts.length < count()) pts.push(make());
       pts.length = count();
     }
@@ -412,6 +421,9 @@
     resize();
     draw();
     window.addEventListener('resize', resize);
+    window.addEventListener('scroll-unlocked', () => {
+      h = canvas.height = Math.max(document.documentElement.scrollHeight, window.innerHeight);
+    });
   }
 
   function initBrideParticles() {
