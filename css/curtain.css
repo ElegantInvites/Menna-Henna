@@ -57,9 +57,14 @@
   border-radius: 1px;
 }
 
+.curtain-lamp .asset-picture {
+  width: clamp(52px, 14vw, 96px);
+  line-height: 0;
+}
+
 .curtain-lamp-img {
   display: block;
-  width: clamp(52px, 14vw, 96px);
+  width: 100%;
   height: auto;
   pointer-events: none;
   user-select: none;

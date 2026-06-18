@@ -28,17 +28,11 @@
 
   const els = {
     invite: $('#invite'),
-    lampL: $('#lamp-l'),
-    lampR: $('#lamp-r'),
     sideLeft: $('#side-left'),
     sideRight: $('#side-right'),
+    heroGarland: $('#hero-garland'),
     inviteCenter: $('#invite-center'),
-    incenseSmoke: $('#incense-smoke'),
     brideBody: $('#bride-body'),
-    brideVeil: $('.bride-veil'),
-    brideGlints: $$('.bride-glint'),
-    brideWrap: $('#bride-wrap'),
-    brideParticles: $('#bride-particles'),
     btnMusic: $('#btn-music'),
     bgMusic: $('#bg-music'),
     canvas: $('#particles'),
@@ -65,13 +59,13 @@
   function startCurtains() {
     if (typeof gsap === 'undefined' || !els.curtainLayer) {
       if (els.curtainLayer) els.curtainLayer.style.display = 'none';
-      startDanceIntro();
+      playIntro();
       return;
     }
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       els.curtainLayer.style.display = 'none';
-      startDanceIntro();
+      playIntro();
       return;
     }
 
@@ -260,56 +254,28 @@
     introPlayed = true;
 
     unlockScroll();
-    startLampSwing();
+
+    const revealEls = [els.sideLeft, els.sideRight, els.inviteCenter].filter(Boolean);
+    const garland = els.heroGarland;
+    if (!revealEls.length && !garland) return;
 
     if (typeof gsap === 'undefined') {
-      [els.sideLeft, els.sideRight, els.inviteCenter, els.lampL, els.lampR, els.incenseSmoke].forEach((el) => {
-        if (el) el.style.opacity = '1';
-      });
+      revealEls.forEach((el) => { el.style.opacity = '1'; });
+      if (garland) garland.style.opacity = '1';
       return;
     }
 
-    gsap.set([els.lampL, els.lampR], { opacity: 0, y: -24 });
-    gsap.set(els.sideLeft, { opacity: 0, x: -40 });
-    gsap.set(els.sideRight, { opacity: 0, x: 40 });
-    gsap.set(els.inviteCenter, { opacity: 0, y: 28, scale: 0.96 });
-    gsap.set(els.incenseSmoke, { opacity: 0 });
+    if (els.sideLeft) gsap.set(els.sideLeft, { opacity: 0, x: -36 });
+    if (els.sideRight) gsap.set(els.sideRight, { opacity: 0, x: 36 });
+    if (els.inviteCenter) gsap.set(els.inviteCenter, { opacity: 0, y: 20, scale: 0.97 });
+    if (garland) gsap.set(garland, { opacity: 0, y: -14 });
 
     const tl = gsap.timeline({ defaults: { ease: E.lux } });
-
-    tl.to(els.lampL, { opacity: 1, y: 0, duration: 1.4, ease: E.cine }, 0.1)
-      .to(els.lampR, { opacity: 1, y: 0, duration: 1.4, ease: E.cine }, 0.25)
-      .to(els.inviteCenter, { opacity: 1, y: 0, scale: 1, duration: 1.6, ease: E.cine }, 0.35)
-      .to('#invite-title', { letterSpacing: '0.02em', duration: 1.2, ease: E.soft }, 0.45)
-      .to(els.sideLeft, { opacity: 1, x: 0, duration: 1.5, ease: E.cine }, 0.55)
-      .to(els.sideRight, { opacity: 1, x: 0, duration: 1.5, ease: E.cine }, 0.7)
-      .to(els.incenseSmoke, { opacity: 1, duration: 1.2, ease: E.soft }, 1.2)
-      .from('#invite-subtitle', { opacity: 0, y: 12, duration: 0.9, ease: E.soft }, 0.85)
-      .from('.detail-row', { opacity: 0, y: 10, duration: 0.75, stagger: 0.15, ease: E.soft }, 1.0);
-  }
-
-  function startLampSwing() {
-    if (typeof gsap === 'undefined') return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    gsap.to(els.lampL, {
-      rotation: 3,
-      duration: 4.2,
-      ease: 'sine.inOut',
-      yoyo: true,
-      repeat: -1,
-      transformOrigin: 'top center'
-    });
-
-    gsap.to(els.lampR, {
-      rotation: -3,
-      duration: 4.8,
-      ease: 'sine.inOut',
-      yoyo: true,
-      repeat: -1,
-      delay: 0.6,
-      transformOrigin: 'top center'
-    });
+    if (garland) tl.to(garland, { opacity: 1, y: 0, duration: 1.4, ease: E.cine }, 0.05);
+    if (els.inviteCenter) tl.to(els.inviteCenter, { opacity: 1, y: 0, scale: 1, duration: 1.3, ease: E.cine }, 0.4)
+      .from('#invite-title', { opacity: 0, y: 14, scale: 0.94, duration: 1, ease: E.cine }, 0.65);
+    if (els.sideLeft) tl.to(els.sideLeft, { opacity: 1, x: 0, duration: 1.4, ease: E.cine }, 0.35);
+    if (els.sideRight) tl.to(els.sideRight, { opacity: 1, x: 0, duration: 1.4, ease: E.cine }, 0.5);
   }
 
   function startBrideIdle() {
@@ -325,8 +291,7 @@
     };
     const ease = 'sine.inOut';
 
-    gsap.set(els.brideBody, { transformOrigin: '50% 92%' });
-    if (els.brideVeil) gsap.set(els.brideVeil, { transformOrigin: '55% 10%' });
+    gsap.set(els.brideBody, { transformOrigin: '50% 100%' });
 
     add(gsap.fromTo(els.brideBody, { rotation: -2.5 }, {
       rotation: 2.5,
@@ -344,31 +309,6 @@
       repeat: -1,
       ease
     }));
-
-    if (els.brideVeil) {
-      add(gsap.to(els.brideVeil, {
-        rotation: 2,
-        x: 2,
-        skewX: 1,
-        duration: 4.5,
-        yoyo: true,
-        repeat: -1,
-        ease,
-        delay: 0.4
-      }));
-    }
-
-    els.brideGlints.forEach((glint, i) => {
-      add(gsap.to(glint, {
-        opacity: 0.8,
-        scale: 1.15,
-        duration: 2 + i * 0.3,
-        yoyo: true,
-        repeat: -1,
-        ease,
-        delay: i * 0.5
-      }));
-    });
 
     initBrideParticles();
   }
@@ -529,5 +469,8 @@
     });
   }
 
-  document.addEventListener('DOMContentLoaded', init);
+  document.addEventListener('DOMContentLoaded', () => {
+    if (document.body.classList.contains('app-ready')) init();
+    else window.addEventListener('app-ready', init, { once: true });
+  });
 })();

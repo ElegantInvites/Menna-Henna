@@ -424,5 +424,8 @@
     window.addEventListener('resize', resize);
   }
 
-  document.addEventListener('DOMContentLoaded', init);
+  document.addEventListener('DOMContentLoaded', () => {
+    if (document.body.classList.contains('app-ready')) init();
+    else window.addEventListener('app-ready', init, { once: true });
+  });
 })();

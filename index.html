@@ -3,18 +3,55 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#F8F3EB">
-  <meta name="description" content="حنة منه — دعوة حنة فاخرة">
-  <title>حنة منه</title>
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Join us for Menna's Henna Night and celebrate this special occasion with us.">
+  <title>Menna Henna</title>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Menna Henna">
+  <meta property="og:description" content="Join us for Menna's Henna Night and celebrate this special occasion with us.">
+  <meta property="og:image" content="https://your-domain.com/assets/images/bride-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Menna Henna — Henna Night Invitation">
+  <meta property="og:url" content="https://your-domain.com">
+  <meta property="og:site_name" content="Menna Henna">
+  <meta property="og:locale" content="en_US">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Menna Henna">
+  <meta name="twitter:description" content="Join us for Menna's Henna Night and celebrate this special occasion with us.">
+  <meta name="twitter:image" content="https://your-domain.com/assets/images/bride-preview.jpg">
+  <meta name="twitter:image:alt" content="Menna Henna — Henna Night Invitation">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Reem+Kufi:wght@400;500;600;700&family=Scheherazade+New:wght@400;600;700&family=Cairo:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=29">
-  <link rel="stylesheet" href="css/curtain.css?v=1">
+  <link rel="preload" href="assets/hero-garland.webp?v=1" as="image" type="image/webp">
+  <link rel="preload" href="assets/hero-calligraphy.webp?v=1" as="image" type="image/webp">
+  <link rel="preload" href="assets/bride-transparent.webp?v=3" as="image" type="image/webp">
+  <link rel="preload" href="assets/hero-decor-right.webp?v=1" as="image" type="image/webp">
+  <style id="critical-load">body.app-loading{overflow:hidden}body.app-loading>:not(#app-loader){opacity:0!important;visibility:hidden!important;pointer-events:none!important}</style>
+  <link rel="stylesheet" href="css/loader.css?v=1">
+  <link rel="stylesheet" href="css/style.css?v=31">
+  <link rel="stylesheet" href="css/curtain.css?v=2">
   <link rel="stylesheet" href="css/sections.css?v=3">
-  <link rel="stylesheet" href="css/henna-night.css?v=4">
+  <link rel="stylesheet" href="css/hero.css?v=14">
+  <link rel="stylesheet" href="css/henna-night.css?v=5">
 </head>
-<body class="scroll-locked">
+<body class="scroll-locked app-loading">
+
+  <div class="app-loader" id="app-loader" role="status" aria-live="polite" aria-label="جاري التحميل">
+    <span class="app-loader__ornament" aria-hidden="true"></span>
+    <p class="app-loader__title">حنة منه</p>
+    <div class="app-loader__ring" aria-hidden="true"></div>
+    <div class="app-loader__progress" aria-hidden="true">
+      <span class="app-loader__progress-bar" id="app-loader-progress"></span>
+    </div>
+    <p class="app-loader__subtitle">جاري تحضير دعوتكم...</p>
+    <span class="app-loader__ornament" aria-hidden="true"></span>
+  </div>
+
+  <script src="js/loader.js?v=6"></script>
 
   <canvas id="particles" aria-hidden="true"></canvas>
 
@@ -22,109 +59,39 @@
 
   <section class="page-section hero-section" id="hero" aria-label="حنة منه">
   <div class="invite" id="invite">
-    <div class="invite-bg" aria-hidden="true">
-      <div class="invite-bg-glow" aria-hidden="true"></div>
-      <div class="invite-bg-dust" aria-hidden="true"></div>
-      <div class="hero-corner-floral hero-corner-floral--tl" aria-hidden="true"></div>
-      <div class="hero-corner-floral hero-corner-floral--tr" aria-hidden="true"></div>
-    </div>
-
-    <header class="invite-lamps">
-      <div class="lamp-unit lamp-unit--left" id="lamp-l">
-        <span class="lamp-chain" aria-hidden="true"></span>
-        <img class="lamp-img" src="assets/chandelier.png?v=8" alt="" draggable="false">
-      </div>
-      <div class="lamp-unit lamp-unit--right" id="lamp-r">
-        <span class="lamp-chain" aria-hidden="true"></span>
-        <img class="lamp-img" src="assets/chandelier.png?v=8" alt="" draggable="false">
+    <header class="hero-garland" id="hero-garland" aria-hidden="true">
+      <div class="hero-garland-swing">
+        <picture class="hero-garland-picture asset-picture">
+          <source srcset="assets/hero-garland.webp?v=1" type="image/webp">
+          <img class="hero-garland-img asset-img" src="assets/hero-garland.png?v=1" width="736" height="453" alt="" decoding="async" draggable="false">
+        </picture>
+        <span class="hero-garland-glow" aria-hidden="true"></span>
       </div>
     </header>
 
-    <main class="invite-stage">
-      <aside class="side side--left" id="side-left">
-        <div class="side-inner props-composition">
-          <div class="props-floor-shadow" aria-hidden="true"></div>
-          <div class="props-flowers" aria-hidden="true">
-            <span class="hero-flower hero-flower--p1"></span>
-            <span class="hero-flower hero-flower--p2"></span>
-            <span class="hero-flower hero-flower--p3"></span>
-            <span class="hero-flower hero-flower--p4"></span>
-            <span class="hero-leaf hero-leaf--p1"></span>
-            <span class="hero-leaf hero-leaf--p2"></span>
-          </div>
-          <img class="side-figure side-figure--props" src="assets/henna-ground.png?v=4" alt="" draggable="false">
-          <div class="incense-smoke" id="incense-smoke" aria-hidden="true">
-            <span class="smoke-puff"></span>
-            <span class="smoke-puff"></span>
-            <span class="smoke-puff"></span>
-            <span class="smoke-puff"></span>
-            <span class="smoke-puff"></span>
-          </div>
+    <div class="hero-calligraphy" id="invite-center">
+      <picture class="hero-calligraphy-picture asset-picture">
+        <source srcset="assets/hero-calligraphy.webp?v=1" type="image/webp">
+        <img class="asset-img" id="hero-calligraphy" src="assets/hero-calligraphy.png?v=1" width="673" height="302" alt="ارسموا لها الحناء وزينوا كفيها — هذه عروستنا واليوم حناها" decoding="async" draggable="false">
+      </picture>
+      <h1 class="hero-name" id="invite-title">مِنَّة</h1>
+    </div>
+
+    <main class="hero-stage">
+      <aside class="hero-bride" id="side-left">
+        <div class="bride-body" id="bride-body">
+          <picture class="bride-figure-wrap asset-picture">
+            <source srcset="assets/bride-transparent.webp?v=3" type="image/webp">
+            <img class="asset-img" id="bride-figure" src="assets/bride-transparent.png?v=3" width="681" height="1024" alt="" decoding="async" draggable="false">
+          </picture>
         </div>
       </aside>
 
-      <section class="invite-center" id="invite-center">
-        <h1 class="invite-title" id="invite-title">حنة منه</h1>
-
-        <div class="ornament-divider" aria-hidden="true">
-          <span class="ornament-flourish">✦</span>
-          <span class="ornament-line"></span>
-          <span class="ornament-heart">♥</span>
-          <span class="ornament-line"></span>
-          <span class="ornament-flourish">✦</span>
-        </div>
-
-        <p class="invite-subtitle" id="invite-subtitle">
-          <span class="leaf-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8 6 4 8 4 13c0 3.3 2.7 6 6 6 1.2 0 2.3-.4 3.2-1 1 .6 2 1 3.2 1 3.3 0 6-2.7 6-6 0-5-4-7-8-11z"/></svg>
-          </span>
-          ومن الحناء تبدأ أجمل الحكايات
-          <span class="leaf-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8 6 4 8 4 13c0 3.3 2.7 6 6 6 1.2 0 2.3-.4 3.2-1 1 .6 2 1 3.2 1 3.3 0 6-2.7 6-6 0-5-4-7-8-11z"/></svg>
-          </span>
-        </p>
-
-        <div class="invite-details" id="invite-details">
-          <p class="detail-row detail-row--date">
-            <svg class="detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-            <span class="detail-date" dir="ltr">2026 / 8 / 6</span>
-          </p>
-          <p class="detail-row detail-row--location">
-            <svg class="detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s7-4.5 7-11a7 7 0 1 0-14 0c0 6.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-            <span>طنطا / شارع المعتصم من البحر</span>
-          </p>
-        </div>
-
-        <div class="ornament-bottom" aria-hidden="true">
-          <span class="ornament-bottom-flourish">❧</span>
-        </div>
-      </section>
-
-      <aside class="side side--right" id="side-right">
-        <div class="side-inner bride-composition">
-        <div class="bride-wrap" id="bride-wrap">
-          <div class="bride-floor-shadow" aria-hidden="true"></div>
-          <div class="bride-flowers" aria-hidden="true">
-            <span class="hero-flower hero-flower--b1"></span>
-            <span class="hero-flower hero-flower--b2"></span>
-            <span class="hero-flower hero-flower--b3"></span>
-            <span class="hero-leaf hero-leaf--b1"></span>
-            <span class="hero-leaf hero-leaf--b2"></span>
-          </div>
-          <canvas class="bride-particles" id="bride-particles" aria-hidden="true"></canvas>
-          <div class="bride-body" id="bride-body">
-            <div class="bride-stack">
-              <img class="side-figure side-figure--bride" id="bride-figure" src="assets/bride.png?v=5" alt="" draggable="false">
-              <img class="bride-veil" src="assets/bride.png?v=5" alt="" draggable="false" aria-hidden="true">
-            </div>
-          </div>
-          <div class="bride-shimmer" aria-hidden="true">
-            <span class="bride-glint bride-glint--1"></span>
-            <span class="bride-glint bride-glint--2"></span>
-            <span class="bride-glint bride-glint--3"></span>
-          </div>
-        </div>
-        </div>
+      <aside class="hero-decor" id="side-right">
+        <picture class="hero-decor-picture asset-picture">
+          <source srcset="assets/hero-decor-right.webp?v=1" type="image/webp">
+          <img class="asset-img" id="hero-decor-figure" src="assets/hero-decor-right.png?v=1" width="978" height="734" alt="" decoding="async" draggable="false">
+        </picture>
       </aside>
     </main>
   </div>
@@ -157,19 +124,28 @@
         <div class="henna-lamp henna-lamp--left" id="henna-lamp-l">
           <span class="henna-lamp-chain"></span>
           <div class="henna-lamp-swing">
-            <img class="henna-lamp-img" src="assets/chandelier.png?v=8" alt="" draggable="false">
+            <picture class="asset-picture asset-slot--lamp">
+              <source srcset="assets/chandelier.webp?v=1" type="image/webp">
+              <img class="henna-lamp-img asset-img" src="assets/chandelier.png?v=8" width="1024" height="1536" alt="" decoding="async" draggable="false">
+            </picture>
           </div>
         </div>
         <div class="henna-lamp henna-lamp--center" id="henna-lamp-c">
           <span class="henna-lamp-chain"></span>
           <div class="henna-lamp-swing">
-            <img class="henna-lamp-img" src="assets/chandelier.png?v=8" alt="" draggable="false">
+            <picture class="asset-picture asset-slot--lamp">
+              <source srcset="assets/chandelier.webp?v=1" type="image/webp">
+              <img class="henna-lamp-img asset-img" src="assets/chandelier.png?v=8" width="1024" height="1536" alt="" decoding="async" draggable="false">
+            </picture>
           </div>
         </div>
         <div class="henna-lamp henna-lamp--right" id="henna-lamp-r">
           <span class="henna-lamp-chain"></span>
           <div class="henna-lamp-swing">
-            <img class="henna-lamp-img" src="assets/chandelier.png?v=8" alt="" draggable="false">
+            <picture class="asset-picture asset-slot--lamp">
+              <source srcset="assets/chandelier.webp?v=1" type="image/webp">
+              <img class="henna-lamp-img asset-img" src="assets/chandelier.png?v=8" width="1024" height="1536" alt="" decoding="async" draggable="false">
+            </picture>
           </div>
         </div>
       </header>
@@ -185,8 +161,11 @@
           </div>
           <div class="henna-dancer-rig" id="henna-dancer-rig">
             <div class="henna-dancer-stack">
-              <img class="henna-dancer-layer henna-dancer-figure" id="henna-dancer" src="assets/belly-dancer.png?v=4" alt="" draggable="false">
-              <img class="henna-dancer-layer henna-dancer-skirt" src="assets/belly-dancer.png?v=4" alt="" draggable="false" aria-hidden="true">
+              <picture class="asset-picture asset-slot asset-slot--dancer">
+                <source srcset="assets/belly-dancer.webp?v=1" type="image/webp">
+                <img class="henna-dancer-layer henna-dancer-figure asset-img" id="henna-dancer" src="assets/belly-dancer.png?v=4" width="261" height="460" alt="" decoding="async" draggable="false">
+              </picture>
+              <img class="henna-dancer-layer henna-dancer-skirt asset-img" src="assets/belly-dancer.webp?v=1" width="261" height="460" alt="" decoding="async" draggable="false" aria-hidden="true">
             </div>
           </div>
         </div>
@@ -367,11 +346,17 @@
     <header class="curtain-lamps" aria-hidden="true">
       <div class="curtain-lamp curtain-lamp--left" id="curtain-lamp-l">
         <span class="curtain-lamp-chain"></span>
-        <img class="curtain-lamp-img" src="assets/chandelier.png?v=8" alt="" draggable="false">
+        <picture class="asset-picture asset-slot--lamp">
+          <source srcset="assets/chandelier.webp?v=1" type="image/webp">
+          <img class="curtain-lamp-img asset-img" src="assets/chandelier.png?v=8" width="1024" height="1536" alt="" decoding="async" draggable="false">
+        </picture>
       </div>
       <div class="curtain-lamp curtain-lamp--right" id="curtain-lamp-r">
         <span class="curtain-lamp-chain"></span>
-        <img class="curtain-lamp-img" src="assets/chandelier.png?v=8" alt="" draggable="false">
+        <picture class="asset-picture asset-slot--lamp">
+          <source srcset="assets/chandelier.webp?v=1" type="image/webp">
+          <img class="curtain-lamp-img asset-img" src="assets/chandelier.png?v=8" width="1024" height="1536" alt="" decoding="async" draggable="false">
+        </picture>
       </div>
     </header>
 
@@ -419,9 +404,9 @@
   <audio id="bg-music" loop preload="auto" playsinline src="assets/music.mp3"></audio>
 
   <script src="js/gsap.min.js"></script>
-  <script src="js/script.js?v=24"></script>
-  <script src="js/sections.js?v=2"></script>
-  <script src="js/henna-night.js?v=3"></script>
+  <script src="js/script.js?v=32"></script>
+  <script src="js/sections.js?v=3"></script>
+  <script src="js/henna-night.js?v=4"></script>
 </body>
 </html>
 

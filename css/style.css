@@ -180,6 +180,15 @@ body { direction: rtl; }
   user-select: none;
 }
 
+.lamp-unit .asset-picture {
+  width: clamp(50px, 10.5vw, 84px);
+  line-height: 0;
+}
+
+.lamp-unit .asset-picture .lamp-img {
+  width: 100%;
+}
+
 /* ─── Stage grid ─── */
 .invite-stage {
   position: relative;
@@ -267,7 +276,34 @@ body { direction: rtl; }
   z-index: 2;
 }
 
-.side--left .side-figure {
+.side-inner .asset-picture.asset-slot--props {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+}
+
+.bride-stack > .asset-picture.asset-slot--bride:not(.bride-veil-picture) {
+  flex-shrink: 0;
+  max-height: 100%;
+  width: auto;
+  max-width: 100%;
+}
+
+.bride-veil-picture {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.bride-veil-picture .bride-veil {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.side--left .asset-picture .side-figure {
   object-position: left bottom;
   filter:
     drop-shadow(6px 12px 28px rgba(90, 12, 26, 0.18))

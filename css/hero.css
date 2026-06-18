@@ -1,0 +1,253 @@
+/* ─── Hero — bride left, decor right, hanging tassel garland ─── */
+:root {
+  --hero-floor-pad: clamp(10px, 2vh, 22px);
+  --bride-lift: clamp(10px, 2.2vh, 22px);
+  --hero-garland-zone: clamp(86px, 14.5vh, 118px);
+}
+
+@keyframes hero-garland-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
+
+.hero-section {
+  background: #ffffff;
+  overflow: visible;
+}
+
+.invite {
+  position: relative;
+  z-index: 2;
+  display: block;
+  min-height: var(--vh);
+  height: var(--vh);
+  overflow: visible;
+  background: #ffffff;
+  padding-top: var(--hero-garland-zone);
+  box-sizing: border-box;
+}
+
+/* ─── Hanging tassel garland ─── */
+.hero-garland {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 8;
+  width: min(68vw, 500px);
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+  transform: translateX(-50%);
+  opacity: 0;
+}
+
+.hero-garland-swing {
+  position: relative;
+  display: block;
+  width: 100%;
+  transform-origin: top center;
+  animation: hero-garland-float 6s ease-in-out infinite;
+}
+
+.hero-garland-picture {
+  display: block;
+  width: 100%;
+  line-height: 0;
+}
+
+.hero-garland-img {
+  display: block;
+  width: 100%;
+  max-height: clamp(76px, 13.5vh, 108px);
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  object-fit: contain;
+  object-position: top center;
+  filter: drop-shadow(0 4px 18px rgba(212, 175, 55, 0.22))
+          drop-shadow(0 0 28px rgba(212, 175, 55, 0.16));
+}
+
+.hero-garland-glow {
+  position: absolute;
+  top: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 78%;
+  height: 55%;
+  background:
+    radial-gradient(ellipse at 50% 18%, rgba(255, 215, 140, 0.28) 0%, rgba(212, 175, 55, 0.12) 42%, transparent 72%),
+    radial-gradient(ellipse at 30% 55%, rgba(212, 175, 55, 0.08) 0%, transparent 55%),
+    radial-gradient(ellipse at 70% 55%, rgba(212, 175, 55, 0.08) 0%, transparent 55%);
+  filter: blur(10px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-garland-swing {
+    animation: none;
+  }
+}
+
+/* ─── Center calligraphy ─── */
+.hero-calligraphy {
+  position: absolute;
+  left: 50%;
+  top: 51%;
+  transform: translate(-50%, -50%);
+  z-index: 6;
+  width: min(88vw, 540px);
+  padding: 0 clamp(12px, 3vw, 32px);
+  box-sizing: border-box;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.hero-calligraphy-picture {
+  display: block;
+  line-height: 0;
+}
+
+.hero-calligraphy-picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.hero-name {
+  font-family: 'Aref Ruqaa', serif;
+  font-weight: 700;
+  font-size: clamp(2.8rem, 9.5vw, 4.6rem);
+  line-height: 1.15;
+  color: #7A1024;
+  text-align: center;
+  margin: clamp(12px, 2.2vh, 22px) 0 0;
+  letter-spacing: 0.03em;
+  text-shadow: 0 2px 16px rgba(122, 16, 36, 0.1);
+  direction: rtl;
+}
+
+.hero-stage {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(8px, 2vw, 20px);
+  min-height: calc(var(--vh) - var(--hero-garland-zone));
+  height: calc(100% - var(--hero-garland-zone));
+  width: 100%;
+  box-sizing: border-box;
+  padding:
+    0
+    clamp(8px, 2vw, 24px)
+    var(--hero-floor-pad);
+  direction: ltr;
+}
+
+.hero-bride,
+.hero-decor {
+  display: flex;
+  align-items: flex-end;
+  flex: 0 0 auto;
+  min-width: 0;
+  opacity: 0;
+}
+
+.hero-bride {
+  justify-content: flex-start;
+}
+
+.hero-decor {
+  justify-content: flex-end;
+}
+
+.hero-bride .bride-body {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+
+.hero-bride .bride-figure-wrap {
+  display: block;
+  line-height: 0;
+}
+
+.hero-bride .bride-figure-wrap img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(44vw, 280px);
+  max-height: min(78vh, 600px);
+  object-fit: contain;
+  object-position: left bottom;
+  transform: translateY(calc(-1 * var(--bride-lift)));
+}
+
+.hero-decor-picture {
+  display: block;
+  line-height: 0;
+}
+
+.hero-decor-picture img {
+  display: block;
+  width: min(36vw, 260px);
+  height: auto;
+  max-height: min(58vh, 400px);
+  object-fit: contain;
+  object-position: right bottom;
+}
+
+#particles {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --bride-lift: clamp(8px, 1.8vh, 16px);
+    --hero-floor-pad: clamp(8px, 1.5vh, 16px);
+    --hero-garland-zone: clamp(76px, 13vh, 104px);
+  }
+
+  .hero-calligraphy {
+    width: min(92vw, 420px);
+    top: 48%;
+  }
+
+  .hero-name {
+    font-size: clamp(2.2rem, 11vw, 3.2rem);
+    margin-top: clamp(8px, 1.8vh, 14px);
+  }
+
+  .hero-garland {
+    width: min(72vw, 420px);
+  }
+
+  .hero-garland-img {
+    max-height: clamp(68px, 12vh, 96px);
+  }
+
+  .hero-garland-swing {
+    animation-duration: 7s;
+  }
+
+  .hero-bride .bride-figure-wrap img {
+    max-width: min(42vw, 200px);
+    max-height: min(72vh, 480px);
+  }
+
+  .hero-decor-picture img {
+    width: min(38vw, 180px);
+    max-height: min(52vh, 340px);
+  }
+}
+
+@media (max-width: 380px) {
+  :root {
+    --bride-lift: 6px;
+  }
+}
